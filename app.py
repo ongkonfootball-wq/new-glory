@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  Ongkon BR RANK GLORY — Master Web System & Core Automation
-#  Brand: Ongkon | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+#  ONGKON BR RANK GLORY — Master Web System & Core Automation
+#  Brand: ONGKON | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
 import asyncio
@@ -179,19 +179,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[Ongkon OK] {text}", Colors.GREEN)
+    print_colored(f"[ONGKON OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[Ongkon ERR] {text}", Colors.RED)
+    print_colored(f"[ONGKON ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[Ongkon WARN] {text}", Colors.YELLOW)
+    print_colored(f"[ONGKON WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[Ongkon INFO] {text}", Colors.CYAN)
+    print_colored(f"[ONGKON INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -231,7 +231,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [Ongkon-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [ONGKON-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -1068,7 +1068,7 @@ async def send_keep_alive(region="BD") -> bytes:
         return bytes.fromhex("0219")
 
 
-# ==================== Ongkon BR RANK SQUAD PACKETS ====================
+# ==================== ONGKON BR RANK SQUAD PACKETS ====================
 _BRR_14_1 = "08FBA33B0522052002041B0222220007000C00010004000547E265AE1080779546762514110104076fa2e8770e748c3f6a68ed75000000ff08080500cacfa16d"
 _BRR_14_3 = "0107090a0b120f19202729"
 _BRR_14_7 = "1002"
@@ -1704,7 +1704,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                                 "uid": str(uid),
                                 "password": password or str(acc.get("password")),
                                 "account_id": str(acc.get("account_id") or uid),
-                                "nickname": acc.get("name") or f"Ongkon_{str(uid)[-4:]}",
+                                "nickname": acc.get("name") or f"ᴏɴɢᴋᴏɴ_{str(uid)[-4:]}",
                                 "region": (region_override or acc.get("region") or region).upper(),
                                 "level": int(acc.get("level", 2) or 2),
                                 "exp": int(acc.get("exp", 48) or 48),
@@ -1812,7 +1812,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                     return v["data"]
                 return v if v is not None else d
 
-            nickname = _gf(4) or f"Ongkon_{str(uid)[-4:]}"
+            nickname = _gf(4) or f"ᴏɴɢᴋᴏɴ_{str(uid)[-4:]}"
             level = int(_gf(6, 1) or 1)
             exp = int(_gf(7, 0) or 0)
             likes = int(_gf(8, 0) or 0)
@@ -1863,7 +1863,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
 
     bot_state.register_account(
         uid=uid_str,
-        nickname=account_data.get("nickname", f"Ongkon_{uid_str[-4:]}"),
+        nickname=account_data.get("nickname", f"ᴏɴɢᴋᴏɴ_{uid_str[-4:]}"),
         region=region,
         level=account_data.get("level", 1),
         exp=account_data.get("exp", 0),
@@ -1917,7 +1917,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
             bot_state.log(f"[TEAM {group_id}] {uid_str} is Squad Leader! Creating BR squad...", "success")
             await asyncio.sleep(TEAM_READY_DELAY)
 
-            # Send Ongkon BR Ranked Create Team Packet
+            # Send ONGKON BR Ranked Create Team Packet
             pkt = JXE_create_team(key, iv, region=region)
             if not writer.is_closing():
                 writer.write(pkt)
@@ -2186,7 +2186,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "Ongkon", owner_username: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "ᴏɴɢᴋᴏɴ", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -2217,7 +2217,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
         bot_state.log(s, "info")
 
     try:
-        _prog(f"[Ongkon GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[ONGKON GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         bot_state.create_meta["step"] = 2
         bot_state.create_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2286,7 +2286,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or f"Ongkon_{uid_s[-4:]}"),
+                "nickname": str(a.get("name") or a.get("nickname") or f"ᴏɴɢᴋᴏɴ_{uid_s[-4:]}"),
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -2318,7 +2318,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"Ongkon_{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"ᴏɴɢᴋᴏɴ_{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -2338,7 +2338,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             _prog(f"   [OK] Bot worker {i+1}/{len(accounts)} active (UID: {a['uid']})")
 
         bot_state.create_meta["stage_text"] = f"Group ready · {len(accounts)}/{count} bots live!"
-        _prog(f"[READY] All {len(accounts)} Ongkon BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {len(accounts)} ONGKON BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2355,7 +2355,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Ongkon CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2363,7 +2363,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Ongkon GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2371,7 +2371,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Ongkon GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -2379,11 +2379,11 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Ongkon GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "Ongkon BR RANK GLORY", "version": "OB55"})
+    return aiohttp.web.json_response({"pong": True, "app": "ONGKON BR RANK GLORY", "version": "OB55"})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -2550,8 +2550,8 @@ async def api_create_team(request):
         count = max(1, min(4, int(body.get("count", 4))))
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "Ongkon"))
-        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} Ongkon bots for {region}..."})
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "ᴏɴɢᴋᴏɴ"))
+        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} ONGKON bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -2784,7 +2784,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "Ongkon", owner_username=s["username"]))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "ᴏɴɢᴋᴏɴ", owner_username=s["username"]))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
@@ -2858,7 +2858,7 @@ async def api_teams(request):
             bots_live.append({
                 "uid": str(live.get("uid") or gid),
                 "auth_uid": auid,
-                "nickname": live.get("nickname") or a.get("nickname") or f"Ongkon_{auid[-4:]}",
+                "nickname": live.get("nickname") or a.get("nickname") or f"ᴏɴɢᴋᴏɴ_{auid[-4:]}",
                 "status": st,
                 "is_paused": paused,
                 "active_matches": am,
@@ -3118,7 +3118,7 @@ async def api_squad_info(request):
             account_id = str(a.get("account_id", "")).strip()
             acc_info = bot_state.get_account(auth_uid) or bot_state.get_account(account_id)
             token = acc_info.get("token") or (token_cache.get(auth_uid) or {}).get("token") or a.get("jwt_token") or a.get("token") or ""
-            nickname = acc_info.get("nickname") or a.get("nickname") or f"Ongkon_{auth_uid[-4:]}"
+            nickname = acc_info.get("nickname") or a.get("nickname") or f"ᴏɴɢᴋᴏɴ_{auth_uid[-4:]}"
             bots.append({
                 "nickname": nickname,
                 "account_id": account_id or auth_uid,
@@ -3559,7 +3559,7 @@ async def api_admin_create_coupon(request):
     codes = []
     now_t = time.time()
     for _ in range(count):
-        code = "Ongkon-" + secrets.token_hex(4).upper()
+        code = "ONGKON-" + secrets.token_hex(4).upper()
         coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
         codes.append(code)
     save_coupons(coupons)
@@ -3904,7 +3904,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"Ongkon BR Rank Glory Web Server Online -> http://localhost:{WEB_PORT}")
+    print_success(f"ONGKON BR Rank Glory Web Server Online -> http://localhost:{WEB_PORT}")
     print_info(f"User Portal      : http://localhost:{WEB_PORT}/")
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
@@ -3943,7 +3943,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or f"Ongkon_{uid[-4:]}"),
+                        "nickname": str(a.get("nickname") or f"ᴏɴɢᴋᴏɴ_{uid[-4:]}"),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),
