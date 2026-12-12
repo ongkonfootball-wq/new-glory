@@ -68,9 +68,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "JXE"
-    PASSWORD_PREFIX = "JXE"
-    NICK_PREFIX = "JXE"
+    BRAND = "ONGKON"
+    PASSWORD_PREFIX = "ONGKON"
+    NICK_PREFIX = "ONGKON"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -265,7 +265,7 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
 
 
 def generate_random_name(prefix: str = "JXE") -> str:
-    clean_pfx = (prefix or "JXE").strip().rstrip("_")
+    clean_pfx = (prefix or "ONGKON").strip().rstrip("_")
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=5))
     return f"{clean_pfx}_{suffix}"
@@ -741,7 +741,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "JXE",
+        prefix: str = "ONGKON",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -992,7 +992,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "JXE",
+        prefix: str = "ONGKON",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -1040,7 +1040,7 @@ class AccountGenerator:
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("  JXE BR RANK GLORY — GUEST ACCOUNT GENERATOR")
+    print("  ONGKON BR RANK GLORY — GUEST ACCOUNT GENERATOR")
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
