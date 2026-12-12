@@ -545,7 +545,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState) or getattr(bot_state, '_is_shard_state', False):
             return
         t_str = datetime.now().strftime('%H:%M:%S')
-        print(f'{color}[{t_str}] [JXE{tag}] {t}{Colors.RESET}', flush=True)
+        print(f'{color}[{t_str}] [Ongkon{tag}] {t}{Colors.RESET}', flush=True)
     except Exception:
         pass
 
@@ -3155,7 +3155,7 @@ class _UDPShardCoordinator:
                     p = self._ctx.Process(
                         target=_udp_shard_process_main,
                         args=(sid, cq, self._evt_q),
-                        name=f'JXE-UDP-Shard-{sid}',
+                        name=f'Ongkon-UDP-Shard-{sid}',
                         daemon=True,
                     )
                     p.start()
@@ -3174,7 +3174,7 @@ class _UDPShardCoordinator:
                         p = self._ctx.Process(
                             target=_udp_shard_process_main,
                             args=(idx, cq, self._evt_q),
-                            name=f'JXE-UDP-Shard-{idx}',
+                            name=f'Ongkon-UDP-Shard-{idx}',
                             daemon=True,
                         )
                         p.start()
@@ -5214,7 +5214,7 @@ def load_accounts():
 
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored('JXE BR RANK GLORY BOT')
+    print_colored('Ongkon BR RANK GLORY BOT')
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
